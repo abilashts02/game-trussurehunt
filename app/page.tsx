@@ -8,7 +8,7 @@ import { GameShell } from "./components/GameShell";
 import { SlidingPuzzleGame } from "./components/SlidingPuzzleGame";
 import { GuessWordGame } from "./components/GuessWordGame";
 import { MemoryMatchGame } from "./components/MemoryMatchGame";
-import { ChristmasTriviaGame } from "./components/ChristmasTriviaGame";
+import { OrnamentSequenceGame } from "./components/OrnamentSequenceGame";
 
 const STORAGE_KEY = "north-pole-treasure-seals-v1";
 const EMPTY_SEALS: GameId[] = [];
@@ -57,7 +57,7 @@ export default function Home() {
 
   const handleUnlockGame = (game: GameConfig) => {
     setActiveGame(game);
-    setJustWon(false);
+    setJustWon(completedGames.includes(game.id));
     setResetSignal((n) => n + 1);
   };
 
@@ -108,8 +108,8 @@ export default function Home() {
             {activeGame.id === "memory-match" && (
               <MemoryMatchGame key={resetSignal} onWin={handleWin} />
             )}
-            {activeGame.id === "christmas-trivia" && (
-              <ChristmasTriviaGame key={resetSignal} onWin={handleWin} />
+            {activeGame.id === "ornament-sequence" && (
+              <OrnamentSequenceGame key={resetSignal} onWin={handleWin} />
             )}
           </GameShell>
         )}

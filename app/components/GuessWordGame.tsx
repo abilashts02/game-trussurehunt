@@ -12,21 +12,19 @@ interface WordEntry {
   hint: string;
 }
 
+const WORD_LENGTH = 4;
+
 const WORD_BANK: WordEntry[] = [
-  { word: "BELLS", hint: "They jingle all the way on a sleigh." },
-  { word: "FROST", hint: "Icy crystals that sparkle on winter windows." },
-  { word: "SANTA", hint: "He wears a red suit and delivers gifts." },
-  { word: "HOLLY", hint: "Prickly green leaves with bright red berries." },
-  { word: "GIFTS", hint: "Wrapped in ribbons under the Christmas tree." },
-  { word: "CAROL", hint: "A festive song sung door to door." },
-  { word: "SNOWY", hint: "Covered in white winter flakes." },
-  { word: "MERRY", hint: "Cheerful and bright, as in '____ Christmas'." },
-  { word: "NORTH", hint: "The direction of Santa's workshop pole." },
-  { word: "ELVES", hint: "Santa's nimble toy-making helpers." },
-  { word: "COCOA", hint: "A warm chocolate drink topped with marshmallows." },
-  { word: "CANDY", hint: "Striped peppermint canes are a sweet ____." },
-  { word: "JOLLY", hint: "Happy and full of holiday spirit." },
-  { word: "LIGHT", hint: "Strings of glowing bulbs on the tree." },
+  { word: "GIFT", hint: "🎁 🎀 A wrapped present under the tree." },
+  { word: "SNOW", hint: "❄️ ☃️ Soft white flakes falling in winter." },
+  { word: "STAR", hint: "⭐ ✨ Shines brightly at the top of the tree." },
+  { word: "BELL", hint: "🔔 🛷 Rings and jingles on Santa's sleigh." },
+  { word: "TREE", hint: "🎄 💡 An evergreen decorated with lights." },
+  { word: "NOEL", hint: "🎶 🎄 Another word for Christmas or a carol." },
+  { word: "GOLD", hint: "🪙 ✨ A shimmering color for ribbons and bells." },
+  { word: "CAKE", hint: "🎂 🍰 A sweet festive dessert to share." },
+  { word: "WISH", hint: "🌠 💫 What you make upon a holiday star." },
+  { word: "SONG", hint: "🎵 🎤 Carols are this kind of festive music." },
 ];
 
 type LetterState = "correct" | "present" | "absent" | "empty";
@@ -38,10 +36,10 @@ const KEYBOARD_ROWS = [
 ];
 
 function evaluateGuess(guess: string, target: string): LetterState[] {
-  const result: LetterState[] = Array(5).fill("absent");
+  const result: LetterState[] = Array(WORD_LENGTH).fill("absent");
   const remaining: Record<string, number> = {};
 
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < WORD_LENGTH; i++) {
     if (guess[i] === target[i]) {
       result[i] = "correct";
     } else {
@@ -50,7 +48,7 @@ function evaluateGuess(guess: string, target: string): LetterState[] {
     }
   }
 
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < WORD_LENGTH; i++) {
     if (result[i] === "correct") continue;
     const ch = guess[i];
     if ((remaining[ch] ?? 0) > 0) {
@@ -69,7 +67,6 @@ export function GuessWordGame({ onWin }: GuessWordGameProps) {
   const [guesses, setGuesses] = useState<string[]>([]);
   const [currentGuess, setCurrentGuess] = useState("");
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
-  const [showHint, setShowHint] = useState(false);
   const [gameOver, setGameOver] = useState<"won" | "lost" | null>(null);
 
   const target = entry.word;
@@ -85,7 +82,7 @@ export function GuessWordGame({ onWin }: GuessWordGameProps) {
 
     for (const guess of guesses) {
       const evals = evaluateGuess(guess, target);
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < WORD_LENGTH; i++) {
         const ch = guess[i];
         const nextState = evals[i];
         if (!map[ch] || priority[nextState] > priority[map[ch]]) {
@@ -98,8 +95,8 @@ export function GuessWordGame({ onWin }: GuessWordGameProps) {
 
   const submitGuess = useCallback(() => {
     if (gameOver) return;
-    if (currentGuess.length !== 5) {
-      setStatusMsg("Please enter a 5-letter word.");
+    if (currentGuess.length !== WORD_LENGTH) {
+      setStatusMsg(`Please enter a ${WORD_LENGTH}-letter word.`);
       return;
     }
 
@@ -126,7 +123,7 @@ export function GuessWordGame({ onWin }: GuessWordGameProps) {
         submitGuess();
       } else if (key === "BACK") {
         setCurrentGuess((prev) => prev.slice(0, -1));
-      } else if (/^[A-Z]$/.test(key) && currentGuess.length < 5) {
+      } else if (/^[A-Z]$/.test(key) && currentGuess.length < WORD_LENGTH) {
         setCurrentGuess((prev) => prev + key);
       }
     },
@@ -153,23 +150,14 @@ export function GuessWordGame({ onWin }: GuessWordGameProps) {
 
   return (
     <div className="flex flex-col items-center">
-      {/* Hint Bar */}
-      <div className="mb-4 flex flex-col items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => setShowHint((h) => !h)}
-          className="text-xs font-semibold text-[#1f5e43] hover:text-[#142a22] underline underline-offset-4 cursor-pointer"
-        >
-          {showHint ? "Hide Festive Hint" : "Need a Festive Hint?"}
-        </button>
-        {showHint && (
-          <p className="text-xs text-[#465c52] bg-[#f3eadb] border border-[#dfd2bc] rounded-xl px-3 py-1.5 text-center">
-            {entry.hint}
-          </p>
-        )}
+      {/* Visible Hint */}
+      <div className="mb-4 w-full max-w-sm">
+        <p className="text-xs sm:text-sm text-[#1a2e25] bg-[#f3eadb] border border-[#dfd2bc] rounded-xl px-3.5 py-2 text-center font-medium">
+          <strong className="text-[#1f5e43]">Clue:</strong> {entry.hint}
+        </p>
       </div>
 
-      {/* 6x5 Word Grid */}
+      {/* 6x4 Word Grid */}
       <div className="grid grid-rows-6 gap-1.5 mb-4" aria-label="Word guess grid">
         {Array.from({ length: 6 }).map((_, rowIdx) => {
           const submitted = guesses[rowIdx];
@@ -177,12 +165,12 @@ export function GuessWordGame({ onWin }: GuessWordGameProps) {
           const rowLetters = submitted
             ? submitted.split("")
             : isCurrent
-            ? currentGuess.padEnd(5, " ").split("")
-            : Array(5).fill("");
+            ? currentGuess.padEnd(WORD_LENGTH, " ").split("")
+            : Array(WORD_LENGTH).fill("");
           const rowStates = submitted ? evaluateGuess(submitted, target) : null;
 
           return (
-            <div key={rowIdx} className="grid grid-cols-5 gap-1.5">
+            <div key={rowIdx} className="grid grid-cols-4 gap-2">
               {rowLetters.map((letter, colIdx) => {
                 const state = rowStates ? rowStates[colIdx] : "empty";
                 const trimmed = letter.trim();
@@ -201,7 +189,7 @@ export function GuessWordGame({ onWin }: GuessWordGameProps) {
                 return (
                   <div
                     key={colIdx}
-                    className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl border-2 flex items-center justify-center text-lg sm:text-xl font-bold transition-colors ${cellStyle}`}
+                    className={`w-12 h-12 sm:w-13 sm:h-13 rounded-xl border-2 flex items-center justify-center text-xl font-bold transition-colors ${cellStyle}`}
                     style={{ fontFamily: "var(--font-mono)" }}
                   >
                     {trimmed}

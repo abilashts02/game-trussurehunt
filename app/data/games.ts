@@ -2,7 +2,7 @@ export type GameId =
   | "sliding-puzzle"
   | "guess-word"
   | "memory-match"
-  | "christmas-trivia";
+  | "ornament-sequence";
 
 export interface GameConfig {
   id: GameId;
@@ -33,9 +33,9 @@ export const CHRISTMAS_GAMES: readonly GameConfig[] = [
     pin: "2471",
     title: "Santa's Word Guess",
     shortTitle: "Guess Word",
-    description: "Uncover the secret 5-letter Christmas word in six tries.",
+    description: "Uncover the secret 4-letter Christmas word in six tries.",
     instructions:
-      "Type a 5-letter festive word and press Enter. Green means right letter and spot; gold means right letter, wrong spot.",
+      "Use the festive clue and type a 4-letter Christmas word. Green means right letter and spot; gold means right letter, wrong spot.",
     treasureClue:
       "Desks may be waiting, but no one is there. Find the office where work has taken a temporary break.",
     sealLabel: "Holly Seal",
@@ -49,17 +49,17 @@ export const CHRISTMAS_GAMES: readonly GameConfig[] = [
     instructions:
       "Flip two cards at a time to find all 8 matching Christmas ornament pairs in as few moves as possible.",
     treasureClue:
-      "The challenges are over, but the treasure is still waiting. Find the person wearing the special band.",
+      "Your six challenges are complete! Find the person wearing the special band and deliver the secret dialogue.\n\nഒറ്റക്കെട്ടായി മുന്നേറി, ഓരോ കടമ്പയും വിജയിച്ചു. ടീമായി ഞങ്ങൾ ഇവിടെ എത്തി! ഇനി ആ നിധി ഞങ്ങൾക്ക് സ്വന്തമാക്കണം ആ നിധി ഞാൻ ഇങ് എടുക്കുവാ",
     sealLabel: "Star Seal",
   },
   {
-    id: "christmas-trivia",
+    id: "ornament-sequence",
     pin: "3528",
-    title: "Festive Riddle & Trivia",
-    shortTitle: "Trivia & Riddle",
-    description: "Answer five holiday riddles and traditions to earn your seal.",
+    title: "North Pole Sequence",
+    shortTitle: "Ornament Sequence",
+    description: "Watch the glowing holiday ornaments and repeat the pattern through Round 6.",
     instructions:
-      "Choose the best answer for each of the 5 Christmas riddles and trivia questions. Score at least 4 out of 5 to win!",
+      "Press Start, watch the ornaments light up in order, and repeat the exact sequence. Complete all 6 rounds to earn the Bell Seal!",
     treasureClue:
       "A workplace with no workers, a room with no sound. Find the unused office waiting to be found.",
     sealLabel: "Bell Seal",

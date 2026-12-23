@@ -54,59 +54,59 @@ export function GameShell({
           </div>
         </div>
 
-        {/* Title & Instructions */}
-        <div className="mt-5 text-center">
-          <h1
-            className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1a2e25]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            {game.title}
-          </h1>
-          <p className="mt-1.5 text-sm text-[#465c52] max-w-md mx-auto leading-relaxed">
-            {game.instructions}
-          </p>
-        </div>
-
-        {/* Victory / Treasure Clue Banner */}
-        {justWon && (
-          <div
-            role="status"
-            className="mt-5 rounded-2xl bg-[#1f5e43] text-[#fcf7ee] p-4 sm:p-5 shadow-md"
-          >
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#c8922a] text-[#0c1b16] flex items-center justify-center shrink-0">
-                <StarIcon className="w-5 h-5" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-bold text-base">
-                  {game.sealLabel} Earned!
-                </p>
-                <p className="mt-1 text-sm text-[#fcf7ee]/90 leading-relaxed">
-                  {game.treasureClue}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={onBack}
-                    className="rounded-xl bg-[#fcf7ee] hover:bg-[#f3eadb] text-[#1a2e25] px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer"
-                  >
-                    Enter Next PIN
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onReset}
-                    className="rounded-xl bg-[#142a22] hover:bg-[#0c1b16] text-[#fcf7ee] px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    Play Again
-                  </button>
-                </div>
-              </div>
-            </div>
+        {/* Title & Instructions (shown while playing) */}
+        {!justWon && (
+          <div className="mt-5 text-center">
+            <h1
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1a2e25]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              {game.title}
+            </h1>
+            <p className="mt-1.5 text-sm text-[#465c52] max-w-md mx-auto leading-relaxed">
+              {game.instructions}
+            </p>
           </div>
         )}
 
-        {/* Game Surface */}
-        <div className="mt-6">{children}</div>
+        {/* Hint Screen Only (shown when won or re-entering a completed PIN) */}
+        {justWon ? (
+          <div
+            role="status"
+            className="mt-6 rounded-2xl bg-[#1f5e43] text-[#fcf7ee] p-6 sm:p-8 shadow-md text-center"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-[#c8922a] text-[#0c1b16] flex items-center justify-center mx-auto mb-4">
+              <StarIcon className="w-6 h-6" />
+            </div>
+            <h1
+              className="text-2xl sm:text-3xl font-bold tracking-tight"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              {game.sealLabel} Unlocked
+            </h1>
+            <p className="mt-3 text-base sm:text-lg text-[#fcf7ee]/95 leading-relaxed max-w-md mx-auto whitespace-pre-line">
+              {game.treasureClue}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={onReset}
+                className="rounded-xl bg-[#fcf7ee] hover:bg-[#f3eadb] text-[#1a2e25] px-5 py-2.5 text-sm font-bold transition-colors cursor-pointer"
+              >
+                Play Again
+              </button>
+              <button
+                type="button"
+                onClick={onBack}
+                className="rounded-xl bg-[#142a22] hover:bg-[#0c1b16] text-[#fcf7ee] px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer"
+              >
+                Enter Next PIN
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-6">{children}</div>
+        )}
       </div>
     </div>
   );
