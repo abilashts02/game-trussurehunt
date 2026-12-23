@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --bg-pine: #0c1b16;
+  --bg-pine-elevated: #142a22;
+  --surface-cream: #fcf7ee;
+  --surface-warm: #f3eadb;
+  --ink-primary: #1a2e25;
+  --ink-secondary: #465c52;
+  --accent-crimson: #b8292f;
+  --accent-crimson-hover: #9a1f24;
+  --accent-pine: #1f5e43;
+  --accent-gold: #c8922a;
+  --border-warm: #dfd2bc;
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: var(--bg-pine);
+  color: var(--ink-primary);
+}
+
+/* Custom focus ring & scrollbar */
+*:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c1b16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27483b;
+  border-radius: 9999px;
+}
+
+/* Gentle snowfall animation */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(105vh) translateX(18px);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: -10vh;
+  border-radius: 9999px;
+  background: rgba(252, 247, 238, 0.55);
+  pointer-events: none;
+  z-index: 0;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    display: none;
+  }
+  .animate-shake {
+    animation: none;
+  }
+}
